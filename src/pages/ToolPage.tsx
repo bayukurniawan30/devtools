@@ -22,6 +22,7 @@ import { YamlConverter } from './tools/YamlConverter'
 import { NumberBaseConverter } from './tools/NumberBaseConverter'
 import { SubnetCalculator } from './tools/SubnetCalculator'
 import { QrGenerator } from './tools/QrGenerator'
+import { QrToText } from './tools/QrToText'
 import { HtmlToJsx } from './tools/HtmlToJsx'
 import { SvgViewer } from './tools/SvgViewer'
 
@@ -66,6 +67,7 @@ export function ToolPage({ toolId }: { toolId: string }) {
       {tool.id === 'number-base-converter' && <NumberBaseConverter />}
       {tool.id === 'subnet-calculator' && <SubnetCalculator />}
       {tool.id === 'qr-generator' && <QrGenerator />}
+      {tool.id === 'qr-to-text' && <QrToText />}
       {tool.id === 'html-to-jsx' && <HtmlToJsx />}
       {tool.id === 'svg-viewer' && <SvgViewer />}
       {tool.status === 'stub' && (

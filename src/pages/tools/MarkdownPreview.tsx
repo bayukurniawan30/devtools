@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { marked } from 'marked'
 import DOMPurify from 'dompurify'
-import { Copy } from 'lucide-react'
+import { Copy, Maximize2, Minimize2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
@@ -37,6 +37,8 @@ const hello = "devtools";
 
 export function MarkdownPreview() {
   const [input, setInput] = useState(SAMPLE)
+  const [isExpanded, setIsExpanded] = useState(false)
+  const previewDialog = useRef<HTMLDialogElement>(null)
 
   const html = useMemo(() => {
     try {
@@ -48,6 +50,13 @@ export function MarkdownPreview() {
   }, [input])
 
   const words = (input.match(/\S+/g) || []).length
+
+  const preview = (
+    <div
+      className="prose-sm min-h-[320px] max-w-none overflow-auto rounded-md border bg-muted/40 p-4 text-sm [&_a]:text-blue-600 [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-xs [&_h1]:text-xl [&_h1]:font-bold [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:font-semibold [&_pre]:overflow-auto [&_pre]:rounded-md [&_pre]:bg-muted [&_pre]:p-3 [&_pre_code]:bg-transparent [&_table]:w-full [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:bg-muted [&_th]:px-2 [&_th]:py-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  )
 
   return (
     <div className="space-y-4">
@@ -79,15 +88,43 @@ export function MarkdownPreview() {
               />
             </div>
             <div className="space-y-1">
-              <Label>Preview (sanitized)</Label>
-              <div
-                className="prose-sm min-h-[320px] max-w-none overflow-auto rounded-md border bg-muted/40 p-4 text-sm [&_a]:text-blue-600 [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-xs [&_h1]:text-xl [&_h1]:font-bold [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:font-semibold [&_pre]:overflow-auto [&_pre]:rounded-md [&_pre]:bg-muted [&_pre]:p-3 [&_pre_code]:bg-transparent [&_table]:w-full [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:bg-muted [&_th]:px-2 [&_th]:py-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
-                dangerouslySetInnerHTML={{ __html: html }}
-              />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Label>Preview (sanitized)</Label>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  aria-haspopup="dialog"
+                  onClick={() => {
+                    previewDialog.current?.showModal()
+                    setIsExpanded(true)
+                  }}
+                >
+                  <Maximize2 /> Full-size preview
+                </Button>
+              </div>
+              {!isExpanded && preview}
             </div>
           </div>
         </CardContent>
       </Card>
+      <dialog
+        ref={previewDialog}
+        aria-labelledby="markdown-preview-title"
+        onClose={() => setIsExpanded(false)}
+        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-background text-foreground"
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b p-4">
+            <h2 id="markdown-preview-title" className="font-semibold">Markdown Preview</h2>
+            <Button variant="outline" size="sm" onClick={() => previewDialog.current?.close()}>
+              <Minimize2 /> Exit full size
+            </Button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-auto p-4" tabIndex={0} aria-label="Rendered Markdown" role="region">
+            {isExpanded && preview}
+          </div>
+        </div>
+      </dialog>
       <p className="text-xs text-muted-foreground">
         Rendered with <code className="font-mono">marked</code> (GFM) + sanitized by DOMPurify — all in your browser.
       </p>

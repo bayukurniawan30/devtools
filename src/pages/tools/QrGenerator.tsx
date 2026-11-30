@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
+import { Link } from '@tanstack/react-router'
 import QRCode from 'react-qr-code'
 import { HexColorPicker } from 'react-colorful'
 import { Download } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -49,7 +50,16 @@ export function QrGenerator() {
 
   return (
     <Card>
-      <CardHeader><CardTitle>QR Code Generator</CardTitle></CardHeader>
+      <CardHeader className="flex-row flex-wrap items-center justify-between gap-2 space-y-0">
+        <CardTitle>QR Code Generator</CardTitle>
+        <Link
+          to="/t/$toolId"
+          params={{ toolId: 'qr-to-text' }}
+          className={buttonVariants({ variant: 'outline', size: 'sm' })}
+        >
+          QR to Text
+        </Link>
+      </CardHeader>
       <CardContent className="grid gap-6 md:grid-cols-2">
         <div className="space-y-4">
           <div className="space-y-1">
