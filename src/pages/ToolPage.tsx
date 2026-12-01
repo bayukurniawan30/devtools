@@ -4,6 +4,9 @@ import { Button } from '@/components/ui/button'
 import { tools } from '@/tools/registry'
 import { PasswordGenerator } from './tools/PasswordGenerator'
 import { Base64Tool } from './tools/Base64Tool'
+import { ImageToBase64 } from './tools/ImageToBase64'
+import { Base64ToImage } from './tools/Base64ToImage'
+import { CsvJsonConverter } from './tools/CsvJsonConverter'
 import { JsonFormatter } from './tools/JsonFormatter'
 import { HashGenerator } from './tools/HashGenerator'
 import { UuidGenerator } from './tools/UuidGenerator'
@@ -49,6 +52,9 @@ export function ToolPage({ toolId }: { toolId: string }) {
       </div>
       {tool.id === 'password-generator' && <PasswordGenerator />}
       {tool.id === 'base64' && <Base64Tool />}
+      {tool.id === 'image-to-base64' && <ImageToBase64 />}
+      {tool.id === 'base64-to-image' && <Base64ToImage />}
+      {tool.id === 'csv-json' && <CsvJsonConverter />}
       {tool.id === 'json-formatter' && <JsonFormatter />}
       {tool.id === 'hash-generator' && <HashGenerator />}
       {tool.id === 'uuid-generator' && <UuidGenerator />}
