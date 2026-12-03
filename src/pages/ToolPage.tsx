@@ -7,6 +7,7 @@ import { Base64Tool } from './tools/Base64Tool'
 import { ImageToBase64 } from './tools/ImageToBase64'
 import { Base64ToImage } from './tools/Base64ToImage'
 import { CsvJsonConverter } from './tools/CsvJsonConverter'
+import { CaseConverter } from './tools/CaseConverter'
 import { JsonFormatter } from './tools/JsonFormatter'
 import { HashGenerator } from './tools/HashGenerator'
 import { UuidGenerator } from './tools/UuidGenerator'
@@ -55,6 +56,7 @@ export function ToolPage({ toolId }: { toolId: string }) {
       {tool.id === 'image-to-base64' && <ImageToBase64 />}
       {tool.id === 'base64-to-image' && <Base64ToImage />}
       {tool.id === 'csv-json' && <CsvJsonConverter />}
+      {tool.id === 'case-converter' && <CaseConverter />}
       {tool.id === 'json-formatter' && <JsonFormatter />}
       {tool.id === 'hash-generator' && <HashGenerator />}
       {tool.id === 'uuid-generator' && <UuidGenerator />}

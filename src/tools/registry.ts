@@ -26,6 +26,7 @@ export const tools: ToolDef[] = [
   { id: 'regex-tester', name: 'Regex Tester', description: 'JS regex playground + cheatsheet.', category: 'Formatters', status: 'ready' },
   { id: 'timestamp-converter', name: 'Timestamp Converter', description: 'Unix ⇄ ISO ⇄ local date.', category: 'Converters', status: 'ready' },
   { id: 'unit-converter', name: 'Unit Converter', description: 'Length, weight, temp, data, speed.', category: 'Converters', status: 'ready' },
+  { id: 'case-converter', name: 'Case Converter', description: 'Convert text to uppercase, lowercase, title case, camelCase, and more.', category: 'Converters', status: 'ready' },
   { id: 'csv-json', name: 'CSV ↔ JSON', description: 'Convert between CSV and JSON arrays of objects.', category: 'Converters', status: 'ready' },
   { id: 'yaml-converter', name: 'JSON ⇄ YAML', description: 'Convert both ways, errors shown.', category: 'Converters', status: 'ready' },
   { id: 'html-to-jsx', name: 'HTML → JSX Component', description: 'Convert HTML and SVG to JSX, with inline styles and a React component wrapper.', category: 'Converters', status: 'ready' },
