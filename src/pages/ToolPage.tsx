@@ -8,6 +8,7 @@ import { ImageToBase64 } from './tools/ImageToBase64'
 import { Base64ToImage } from './tools/Base64ToImage'
 import { CsvJsonConverter } from './tools/CsvJsonConverter'
 import { CaseConverter } from './tools/CaseConverter'
+import { HtmlEntityConverter, QueryStringBuilder, SlugGenerator, TextCleanup } from './tools/TextUtilities'
 import { JsonFormatter } from './tools/JsonFormatter'
 import { HashGenerator } from './tools/HashGenerator'
 import { UuidGenerator } from './tools/UuidGenerator'
@@ -57,6 +58,10 @@ export function ToolPage({ toolId }: { toolId: string }) {
       {tool.id === 'base64-to-image' && <Base64ToImage />}
       {tool.id === 'csv-json' && <CsvJsonConverter />}
       {tool.id === 'case-converter' && <CaseConverter />}
+      {tool.id === 'text-cleanup' && <TextCleanup />}
+      {tool.id === 'html-entities' && <HtmlEntityConverter />}
+      {tool.id === 'slug-generator' && <SlugGenerator />}
+      {tool.id === 'query-string-builder' && <QueryStringBuilder />}
       {tool.id === 'json-formatter' && <JsonFormatter />}
       {tool.id === 'hash-generator' && <HashGenerator />}
       {tool.id === 'uuid-generator' && <UuidGenerator />}
